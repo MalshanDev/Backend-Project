@@ -22,17 +22,17 @@ export function getStudents(req, res) {
     )
 }
 
-export async function getStudent(req, res) {
-    try {
-        const students = await Student.find()
-        res.json(students);
-    } catch (error) {
-        res.status(500).json({
-            message: "Faild to fetch students",
-            error: error.message
-        });
-    }
-}
+// export async function getStudent(req, res) {
+//     try {
+//         const students = await Student.find()
+//         res.json(students);
+//     } catch (error) {
+//         res.status(500).json({
+//             message: "Faild to fetch students",
+//             error: error.message
+//         });
+//     }
+// }
 
 
 
