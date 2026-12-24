@@ -77,6 +77,7 @@ export function loginUser(req, res) {
 
 }
 
+//handle users
 export function isAdmin(req){
     if(req.user == null){
         return false;
