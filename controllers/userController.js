@@ -4,7 +4,7 @@ import bcrypt from "bcrypt";
 
 export function createUser(req, res) {
 
-    const passwordHash = bcrypt.hashsync(req.body.password, 10);//1o kiyanne saltin round gana hash wena round gana
+    const passwordHash = bcrypt.hashSync(req.body.password, 10);//1o kiyanne saltin round gana hash wena round gana
 
     const userData = {
         firstName: req.body.firstName,
@@ -17,14 +17,14 @@ export function createUser(req, res) {
 
     user.save().then(
         () => {
-            res.json({
+            res.status(200).json({
                 message: "User created successfully"
             })
         }
     )
         .catch(
             () => {
-                res.json({
+                res.status(500).json({
                     message: "Failed to create user"
                 })
             }
@@ -45,9 +45,9 @@ export function loginUser(req, res) {
                 res.status(404).json({
                     message: "User Not Found"
                 })
-                rteurn;//function eka methanin ehat arun wena eka nawaththnna.
+                return;//function eka methanin ehat arun wena eka nawaththnna.
             } else {
-                const isPasswordCorrect = bcrypt.comparesync(password, user.password);
+                const isPasswordCorrect = bcrypt.compareSync(password, user.password);
                 if (isPasswordCorrect) {
 
                     const token = jwt.sign({
@@ -59,7 +59,7 @@ export function loginUser(req, res) {
                         isEmailVerified: user.isEmailVerified,
                         image: user.image
                     },
-                    "cbc-065" //key eka
+                        "cbc-065" //key eka
                     )
 
                     res.json({
@@ -75,4 +75,16 @@ export function loginUser(req, res) {
         }
     )
 
+}
+
+export function isAdmin(req){
+    if(req.user == null){
+        return false;
+    }
+
+    if(req.user.role == "admin"){
+        return true;
+    } else {
+        return false;
+    }
 }

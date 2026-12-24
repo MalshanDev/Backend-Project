@@ -24,17 +24,17 @@ const productSchema = new mongoose.Schema(
         },
 
         price: {
-            type: Numbers,
+            type: Number,
             required: true
         },
 
         images: {
             type: [String],
-            default: ["/Default image.jpg"]
+            default: ["/default-image.jpg"]
         },
 
         description: {
-            trpe: String,
+            type: String,
             required: true
         },
 
@@ -44,9 +44,9 @@ const productSchema = new mongoose.Schema(
             default: 0
         },
 
-        idAvailable: {
-            type: boolean,
-            default: ture
+        isAvailable: {
+            type: Boolean,
+            default: true
         },
 
         category: {
@@ -60,6 +60,6 @@ const productSchema = new mongoose.Schema(
 )
 
 //model eka hadagannawa
-const Product = mongoose.model("products" , productSchema);
+const Product = mongoose.model("products", productSchema);
 
 export default Product;

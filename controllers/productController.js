@@ -1,6 +1,13 @@
 import Product from "../models/product.js";
 
 export async function createProduct(req, res) {
+
+    if (isAdmin(req)) {
+        return res.status(401).json({
+            message: "Access denide, Admin Only"
+        });
+    }
+
     const product = new Product(req.body)
 
     try {
@@ -11,6 +18,8 @@ export async function createProduct(req, res) {
             product: response
         })
     } catch (err) {
-
+        res.json({
+            message: "Failed to create product"
+        })
     }
 }
