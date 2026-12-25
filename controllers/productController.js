@@ -1,4 +1,6 @@
 import Product from "../models/product.js";
+import { isAdmin} from "../controllers/userController.js"
+
 
 export async function createProduct(req, res) {
 
@@ -42,3 +44,4 @@ export async function getProduct(req, res) {
         })
     }
 }
+
