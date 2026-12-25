@@ -1,5 +1,5 @@
 import Product from "../models/product.js";
-import { isAdmin} from "../controllers/userController.js"
+import { isAdmin } from "../controllers/userController.js"
 
 
 export async function createProduct(req, res) {
@@ -45,29 +45,59 @@ export async function getProduct(req, res) {
     }
 }
 
-export async function deleteProduct(req, res){
-    if(!isAdmin(req)){
+export async function deleteProduct(req, res) {
+    if (!isAdmin(req)) {
         res.status(401).json({
-            message : "Access denide, Admin Only."
+            message: "Access denide, Admin Only."
         });
         return;
     }
 
-    try{
+    try {
         const productId = req.params.productId;
 
         await Product.deleteOne({
-            productId : productId
+            productId: productId
         })
 
         res.json({
-            message : " Product deleted successfully."
+            message: " Product deleted successfully."
         })
 
-    } catch(error){
-        console.error("Error deleting product: ",error);
+    } catch (error) {
+        console.error("Error deleting product: ", error);
         res.status(500).json({
-            message : "Failed to delete product."
+            message: "Failed to delete product."
         })
+    }
+}
+
+export async function updateProduct(req, res) {
+    if (!isAdmin(req)) {
+        res.status(401).json({
+            message: "Access denide. Admin only."
+        });
+        return;
+    }
+
+    const data = req.body;
+    const productId = req.params.productId;
+    data.productId = productId;
+
+    try {
+        await Product.updateOne({
+            productId : productId   
+        },
+        data
+    );
+    res.json({
+        message : "Product updated successfully."
+    })
+    } catch (error) {
+        console.error("Error Updating product: ",error);
+        res.status(500).json({
+            message:"Failed to update product."
+        });
+        return;
     }
 }
