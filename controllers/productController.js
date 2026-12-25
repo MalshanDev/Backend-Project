@@ -45,3 +45,29 @@ export async function getProduct(req, res) {
     }
 }
 
+export async function deleteProduct(req, res){
+    if(!isAdmin(req)){
+        res.status(401).json({
+            message : "Access denide, Admin Only."
+        });
+        return;
+    }
+
+    try{
+        const productId = req.params.productId;
+
+        await Product.deleteOne({
+            productId : productId
+        })
+
+        res.json({
+            message : " Product deleted successfully."
+        })
+
+    } catch(error){
+        console.error("Error deleting product: ",error);
+        res.status(500).json({
+            message : "Failed to delete product."
+        })
+    }
+}
