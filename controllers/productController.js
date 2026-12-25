@@ -86,18 +86,51 @@ export async function updateProduct(req, res) {
 
     try {
         await Product.updateOne({
-            productId : productId   
+            productId: productId
         },
-        data
-    );
-    res.json({
-        message : "Product updated successfully."
-    })
+            data
+        );
+        res.json({
+            message: "Product updated successfully."
+        })
     } catch (error) {
-        console.error("Error Updating product: ",error);
+        console.error("Error Updating product: ", error);
         res.status(500).json({
-            message:"Failed to update product."
+            message: "Failed to update product."
         });
         return;
+    }
+}
+
+export async function getProductInfo(req, res) {
+    try {
+        const productId = req.params.productId;
+        const product = await Product.findOne({
+            productId: productId
+        });
+
+        if (product == null) {
+            res.status(404).json({
+                message: "Product not found."
+            });
+            return;
+        }
+
+        if (isAdmin(req)) {
+            res.json(product);
+        } else {
+            if(product.isAvailable){
+                res.json(product)
+            } else {
+                res.status(404).json({
+                message: "Product is not available."
+            })
+            }
+        }
+    } catch (error) {
+        console.error("Error fetching product info: ", error);
+        res.status(500).json({
+            message: "Failed to fetch product info."
+        })
     }
 }
